@@ -691,7 +691,7 @@ window.PROFILE_CONFIG = {
         items: [
           {
             categories: ["video"],
-            img: "./assets/projects/codevideo_1.jpg",
+            img: "./assets/projects/codevideo_hero.jpg",
             imgAlt: "日常、技术 51829511577 封面",
             imgPill: "日常、技术 51829511577",
             href: "https://www.douyin.com/search/51829511577?type=user",
@@ -705,7 +705,7 @@ window.PROFILE_CONFIG = {
           },
           {
             categories: ["video"],
-            img: "./assets/projects/mv_1.jpg",
+            img: "./assets/projects/mv_hero.jpg",
             imgAlt: "音乐MV 32881501835 封面",
             imgPill: "音乐MV 32881501835",
             href: "https://www.douyin.com/search/32881501835?type=user",
