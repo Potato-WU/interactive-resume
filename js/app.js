@@ -98,9 +98,10 @@
       .map(item => {
         if (item.type === 'contact') {
           const pills = (item.items || [])
-            .map(
-              c =>
-                `<button class="pg-copy" type="button" data-copy="${esc(c.value)}" data-copy-msg="${esc(c.toast || `已复制 ${c.value}`)}">${esc(c.label)}</button>`
+            .map(c =>
+              c.href
+                ? `<a class="pg-copy" ${linkAttrs(c.href, c.demoToast)}>${esc(c.label)}</a>`
+                : `<button class="pg-copy" type="button" data-copy="${esc(c.value)}" data-copy-msg="${esc(c.toast || `已复制 ${c.value}`)}">${esc(c.label)}</button>`
             )
             .join('');
           return `
