@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>交互式个人简历与作品集模板 · Liquid Glass Portfolio Template</title>
+  <meta name="description" content="零构建依赖的 Liquid Glass 风格交互式个人简历与作品集模板，支持暗黑/瓷白双主题、轮播预览舞台、作品筛选、荣誉证书弹窗与一键复制联系方式。" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+  <div class="liquid-backdrop" aria-hidden="true">
+    <div class="aurora-orb o1"></div>
+    <div class="aurora-orb o2"></div>
+    <div class="aurora-orb o3"></div>
+  </div>
+  <div class="dot-bg" aria-hidden="true"></div>
+
+  <!-- FLOATING GLASS NAV WITH SCROLL-SPY & DUAL THEME -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#" id="navBrand"></a>
+      <div class="nav-links" id="navLinks"></div>
+      <div class="nav-actions" id="navActions">
+        <button class="theme-btn" id="themeBtn" type="button" title="切换暗黑 / 瓷白主题" aria-label="切换主题"></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT (Rendered from js/profile.config.js) -->
+  <main class="wrap" id="appRoot"></main>
+
+  <noscript>
+    <div class="noscript-banner">
+      本模板通过 <code>js/profile.config.js</code> 动态渲染页面内容，请启用浏览器 JavaScript 以浏览交互式简历。
+    </div>
+  </noscript>
+
+  <button class="top-btn" id="topBtn" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Honor & Certificate Detail Modal (Liquid Glass) -->
+  <div class="cert-modal" id="certModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <div class="cm-panel">
+      <div class="cm-head">
+        <div class="cm-hleft">
+          <span class="badge gold" id="cmBadge"></span>
+          <h3 class="cm-title" id="cmTitle">荣誉详情</h3>
+        </div>
+        <button class="cm-close" id="cmClose" type="button">关闭 (ESC)</button>
+      </div>
+      <div class="cm-body" id="cmBody">
+        <div class="cm-stage" id="cmStage">
+          <img id="cmImg" src="" alt="荣誉证书原图" />
+          <span class="cm-zoom-tag">点击证书全屏高清放大</span>
+        </div>
+        <div class="cm-meta">
+          <p class="cm-desc" id="cmDesc"></p>
+          <div class="cm-kv" id="cmKv"></div>
+          <div class="cm-nav-row">
+            <button class="cm-nav-btn" id="cmPrev" type="button">← 上一项荣誉</button>
+            <button class="cm-nav-btn" id="cmNext" type="button">下一项荣誉 →</button>
+          </div>
+        </div>
+      </div>
+      <div class="cm-thumbs" id="cmThumbs"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-bar">
+        <span id="lbCap"></span>
+        <button class="lb-close" id="lbClose" type="button">关闭 (ESC)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit js/profile.config.js to replace all content with your own resume -->
+  <script src="./js/profile.config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
